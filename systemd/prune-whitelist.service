@@ -1,0 +1,11 @@
+[Unit]
+Description=Prune expired entries from the proxy whitelist
+
+[Service]
+Type=oneshot
+User=proxyauth
+Group=proxyauth
+Environment=DB_PATH=/opt/secure-proxy/data/proxyauth.db
+Environment=TINY_TEMPLATE_PATH=/etc/tinyproxy/tinyproxy.conf.template
+Environment=TINY_CONF_PATH=/etc/tinyproxy/tinyproxy.conf
+ExecStart=/opt/secure-proxy/api/venv/bin/python3 /opt/secure-proxy/api/prune_expired.py

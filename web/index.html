@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Access Portal</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --row: #1d2129;
+      --row-alt: #20242d;
+      --border: #2a2e38;
+      --accent: #4c8dff;
+      --accent-dark: #2f6fe0;
+      --text: #e8eaed;
+      --muted: #9aa3b2;
+      --success: #3ddc84;
+      --error: #ff5c5c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    /* ---------- Login view ---------- */
+    #loginView {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 90vh;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px 24px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+    h1 { font-size: 1.25rem; margin: 0 0 4px; }
+    h2 { font-size: 1.05rem; margin: 0; font-weight: 600; }
+    p.sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 20px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 14px 0 6px; }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f1115;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    input:focus { outline: 2px solid var(--accent); }
+    button {
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    button:hover { background: var(--accent-dark); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    button.secondary { background: #2a2e38; }
+    button.secondary:hover { background: #353a46; }
+    button.danger { background: #3a1f1f; color: var(--error); }
+    button.danger:hover { background: #4a2727; }
+    #loginBtn { width: 100%; margin-top: 22px; }
+
+    .status {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .status.success { background: rgba(61,220,132,0.12); color: var(--success); display: block; }
+    .status.error   { background: rgba(255,92,92,0.12); color: var(--error); display: block; }
+    .meta { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    /* ---------- Dashboard view ---------- */
+    #dashboardView { display: none; max-width: 860px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 4px 20px;
+    }
+    .topbar .who { font-size: 0.85rem; color: var(--muted); }
+    .topbar .who strong { color: var(--text); }
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(76,141,255,0.15);
+      color: var(--accent);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .add-ip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .add-ip-row input { flex: 1; min-width: 180px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 8px; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; border-bottom: 1px solid var(--border); }
+    tbody tr:nth-child(odd) { background: var(--row); }
+    tbody tr:nth-child(even) { background: var(--row-alt); }
+    tbody tr { border-radius: 8px; }
+    td { vertical-align: middle; }
+    td.ip { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    td.actions { text-align: right; }
+    .empty-state { text-align: center; color: var(--muted); padding: 30px 10px; font-size: 0.9rem; }
+
+    @media (max-width: 600px) {
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      tbody tr { margin-bottom: 10px; border-radius: 10px; padding: 10px; }
+      td { padding: 4px 8px; }
+      td.actions { text-align: left; }
+      td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.7rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        margin-bottom: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== LOGIN VIEW ===================== -->
+  <div id="loginView">
+    <div class="card">
+      <h1>Access Portal</h1>
+      <p class="sub">Sign in to manage proxy access.</p>
+
+      <label for="username">Username</label>
+      <input id="username" type="text" autocomplete="username" placeholder="your username">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
+
+      <button id="loginBtn">Sign In</button>
+      <div id="loginStatus" class="status"></div>
+    </div>
+  </div>
+
+  <!-- ===================== DASHBOARD VIEW ===================== -->
+  <div id="dashboardView">
+    <div class="topbar">
+      <div class="who">Signed in as <strong id="whoUsername"></strong><span id="adminBadge" class="badge" style="display:none;">admin</span></div>
+      <button id="logoutBtn" class="secondary">Log Out</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Whitelisted IPs</h2>
+        <button id="addMyIpBtn">+ Add My IP</button>
+      </div>
+
+      <div id="adminAddRow" class="add-ip-row" style="display:none; margin-bottom: 14px;">
+        <input id="anyIpInput" type="text" placeholder="Add any IP address (admin)">
+        <button id="addAnyIpBtn" class="secondary">Add IP</button>
+      </div>
+
+      <div id="dashStatus" class="status"></div>
+
+      <table id="entriesTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>IP</th>
+            <th>Owner</th>
+            <th>Added</th>
+            <th>Expires</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="entriesBody"></tbody>
+      </table>
+      <div id="emptyState" class="empty-state" style="display:none;">No whitelisted IPs yet.</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

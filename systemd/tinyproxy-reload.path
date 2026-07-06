@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch tinyproxy.conf for changes
+
+[Path]
+PathModified=/etc/tinyproxy/tinyproxy.conf
+Unit=tinyproxy-reload.service
+
+[Install]
+WantedBy=multi-user.target

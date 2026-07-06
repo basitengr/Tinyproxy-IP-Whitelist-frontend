@@ -1,0 +1,10 @@
+[Unit]
+Description=Run every 10 minutes to prune expired proxy whitelist entries
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=10min
+Unit=prune-whitelist.service
+
+[Install]
+WantedBy=timers.target

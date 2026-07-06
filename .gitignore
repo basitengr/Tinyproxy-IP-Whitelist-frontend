@@ -1,0 +1,35 @@
+# Secrets — never commit real environment files
+.env
+*.env
+!.env.example
+
+# Credential stores
+.htpasswd
+*.htpasswd
+
+# Databases (runtime state, contains password hashes and audit data)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# TLS material — must never enter version control
+*.pem
+*.key
+*.crt
+
+# Editor / OS noise
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Build/packaging artifacts
+*.tar.gz

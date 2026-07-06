@@ -1,0 +1,21 @@
+# ============================================================================
+# fail2ban jail config — installed to /etc/fail2ban/jail.local
+# Protects SSH and adds a custom filter for repeated 401s on the Auth API.
+# ============================================================================
+[sshd]
+enabled = true
+port = ssh
+filter = sshd
+logpath = %(sshd_log)s
+maxretry = 5
+bantime = 1h
+findtime = 10m
+
+[secure-proxy-api]
+enabled = true
+filter = secure-proxy-api
+logpath = /var/log/nginx/secure-proxy-access.log
+maxretry = 8
+findtime = 5m
+bantime = 1h
+action = iptables-allports[name=secure-proxy-api]

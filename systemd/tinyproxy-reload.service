@@ -1,0 +1,6 @@
+[Unit]
+Description=Reload Tinyproxy (triggered by whitelist.conf change)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl reload tinyproxy
